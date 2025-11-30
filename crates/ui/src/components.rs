@@ -1,11 +1,12 @@
 mod avatar;
-mod badge;
 mod banner;
 mod button;
 mod callout;
 mod chip;
 mod content_group;
 mod context_menu;
+mod data_table;
+mod diff_stat;
 mod disclosure;
 mod divider;
 mod dropdown_menu;
@@ -22,7 +23,6 @@ mod list;
 mod modal;
 mod navigable;
 mod notification;
-mod numeric_stepper;
 mod popover;
 mod popover_menu;
 mod progress;
@@ -35,20 +35,23 @@ mod stack;
 mod sticky_items;
 mod tab;
 mod tab_bar;
+mod thread_item;
 mod toggle;
 mod tooltip;
+mod tree_view_item;
 
 #[cfg(feature = "stories")]
 mod stories;
 
 pub use avatar::*;
-pub use badge::*;
 pub use banner::*;
 pub use button::*;
 pub use callout::*;
 pub use chip::*;
 pub use content_group::*;
 pub use context_menu::*;
+pub use data_table::*;
+pub use diff_stat::*;
 pub use disclosure::*;
 pub use divider::*;
 pub use dropdown_menu::*;
@@ -65,7 +68,6 @@ pub use list::*;
 pub use modal::*;
 pub use navigable::*;
 pub use notification::*;
-pub use numeric_stepper::*;
 pub use popover::*;
 pub use popover_menu::*;
 pub use progress::*;
@@ -78,8 +80,10 @@ pub use stack::*;
 pub use sticky_items::*;
 pub use tab::*;
 pub use tab_bar::*;
+pub use thread_item::*;
 pub use toggle::*;
 pub use tooltip::*;
+pub use tree_view_item::*;
 
 #[cfg(feature = "stories")]
 pub use stories::*;
