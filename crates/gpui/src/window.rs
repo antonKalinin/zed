@@ -1914,6 +1914,11 @@ impl Window {
         self.platform_window.resize(size);
     }
 
+    /// Set the position and size of the window. On macOS, the transition can be animated.
+    pub fn set_frame(&mut self, bounds: Bounds<Pixels>, animate: bool) {
+        self.platform_window.set_frame(bounds, animate);
+    }
+
     /// Returns whether or not the window is currently fullscreen
     pub fn is_fullscreen(&self) -> bool {
         self.platform_window.is_fullscreen()

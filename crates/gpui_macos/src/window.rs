@@ -1048,6 +1048,40 @@ impl PlatformWindow for MacWindow {
             .detach();
     }
 
+    fn set_frame(&self, bounds: Bounds<Pixels>, animate: bool) {
+        let this = self.0.lock();
+        let window = this.native_window;
+        this.foreground_executor
+            .spawn(async move {
+                unsafe {
+                    let screen = NSWindow::screen(window);
+                    if screen == nil {
+                        return;
+                    }
+                    let screen_frame = NSScreen::frame(screen);
+
+                    // Inverse of MacWindowState::bounds(): convert from top-left origin
+                    // (GPUI) back to bottom-left origin (AppKit), relative to screen.
+                    let ns_x = screen_frame.origin.x + bounds.origin.x.as_f32() as f64;
+                    let ns_y = screen_frame.origin.y + screen_frame.size.height
+                        - bounds.origin.y.as_f32() as f64
+                        - bounds.size.height.as_f32() as f64;
+
+                    let window_rect = NSRect::new(
+                        NSPoint::new(ns_x, ns_y),
+                        NSSize::new(
+                            bounds.size.width.as_f32() as f64,
+                            bounds.size.height.as_f32() as f64,
+                        ),
+                    );
+
+                    let animate: BOOL = if animate { YES } else { NO };
+                    window.setFrame_display_animate_(window_rect, YES, animate);
+                }
+            })
+            .detach();
+    }
+
     fn merge_all_windows(&self) {
         let native_window = self.0.lock().native_window;
         unsafe extern "C" fn merge_windows_async(context: *mut std::ffi::c_void) {
